@@ -1,0 +1,620 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyNest — Cellular Respiration &amp; ATP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#FBF8FF',
+        'on-surface': '#2D2A3E',
+        'on-surface-variant': '#5F5C72',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5EEFF',
+        'surface-container': '#E8DDFF',
+        'surface-container-high': '#DDD0FA',
+        'primary': '#B8A4F0',
+        'on-primary': '#2D2A3E',
+        'primary-container': '#E8DDFF',
+        'on-primary-container': '#210A51',
+        'primary-strong': '#655398',
+        'on-primary-strong': '#FFFFFF',
+        'mint': '#BFEBD7',
+        'on-mint': '#0C372A',
+        'mint-soft': '#E7F9F0',
+        'peach': '#FFD6C0',
+        'on-peach': '#432B1C',
+        'peach-soft': '#FFEDE5',
+        'baby-blue': '#BFDDFB',
+        'on-baby-blue': '#13334A',
+        'baby-blue-soft': '#E7F2FF',
+        'butter-yellow': '#FFF2B8',
+        'on-butter-yellow': '#373007',
+        'butter-yellow-soft': '#FFF9DC',
+        'soft-red': '#FFDAD8',
+        'on-soft-red': '#670211',
+        'outline': '#C9C3DD',
+        'outline-variant': '#E5DFFA',
+        'muted-text': '#7A7592',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-flip': '300ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-flip': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (Consistent App Shell) -->
+    <aside class="w-full lg:w-[272px] shrink-0 bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant p-6 flex flex-col justify-between gap-6">
+      <div class="flex flex-col gap-6">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center shadow-[0_4px_14px_-4px_rgba(101,83,152,0.35)]">
+            <span class="material-symbols-outlined text-[22px] text-on-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_stories</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">StudyNest</span>
+        </a>
+
+        <a href="../dashboard/UploadDashboard.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-primary text-on-primary shadow-[0_6px_20px_-6px_rgba(101,83,152,0.35)] hover:bg-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">New Study Set</span>
+        </a>
+
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-2">Previous study sets</span>
+          <nav aria-label="Study sets" class="flex flex-col gap-1">
+            <a href="StudyWorkspace.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-surface-container-low text-on-primary-container font-medium">
+              <span class="material-symbols-outlined text-[18px] text-primary-strong" aria-hidden="true">smart_display</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md truncate">Cellular Respiration &amp; ATP</span>
+            </a>
+            <a href="StudyWorkspace.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-surface-container-low text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-on-baby-blue" aria-hidden="true">picture_as_pdf</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md truncate">Macroeconomics: Fiscal Policy</span>
+            </a>
+            <a href="StudyWorkspace.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-surface-container-low text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-on-mint" aria-hidden="true">slideshow</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md truncate">Cognitive Psychology Lec 7</span>
+            </a>
+            <a href="StudyWorkspace.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-surface-container-low text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-on-peach" aria-hidden="true">description</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md truncate">Organic Chemistry: Alkenes</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-surface-container-low text-on-primary-container flex items-center justify-center font-label text-label-lg">
+            ML
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Maya Lin</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Pre-Med • Year 2</span>
+          </div>
+        </div>
+        <button type="button" aria-label="Settings" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="w-9 h-9 rounded-full hover:bg-surface-container-low text-on-surface-variant flex items-center justify-center transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Study Workspace -->
+    <main class="flex-1 p-6 sm:p-8 lg:p-10 max-w-5xl w-full mx-auto flex flex-col gap-7">
+      <!-- Top Workspace Header -->
+      <header class="flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-baby-blue-soft text-on-baby-blue font-label text-label-sm">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">smart_display</span>
+                YouTube • 24m
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Dec 4, 2026</span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              Cellular Respiration &amp; ATP
+            </h1>
+          </div>
+        </div>
+
+        <!-- Workspace Tab Bar: Notes | Flashcards | Quiz | Chat -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+          <div role="tablist" aria-label="Study workspace modes" class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-surface-container-low border border-outline-variant">
+            <button role="tab" id="ws-tab-notes" aria-selected="true" aria-controls="ws-panel-notes" tabindex="0" onclick="switchWorkspaceTab(&#39;notes&#39;)" class="ws-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface shadow-[0_2px_8px_-2px_rgba(45,42,62,0.08)] font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg">Notes</span>
+            </button>
+            <button role="tab" id="ws-tab-flashcards" aria-selected="false" aria-controls="ws-panel-flashcards" tabindex="-1" onclick="switchWorkspaceTab(&#39;flashcards&#39;)" class="ws-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">style</span>
+              <span data-design-text-token="label-lg">Flashcards</span>
+            </button>
+            <button role="tab" id="ws-tab-quiz" aria-selected="false" aria-controls="ws-panel-quiz" tabindex="-1" onclick="switchWorkspaceTab(&#39;quiz&#39;)" class="ws-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">quiz</span>
+              <span data-design-text-token="label-lg">Quiz</span>
+            </button>
+            <button role="tab" id="ws-tab-chat" aria-selected="false" aria-controls="ws-panel-chat" tabindex="-1" onclick="switchWorkspaceTab(&#39;chat&#39;)" class="ws-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">forum</span>
+              <span data-design-text-token="label-lg">Chat</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- TAB 1: NOTES -->
+      <section role="tabpanel" id="ws-panel-notes" aria-labelledby="ws-tab-notes" tabindex="0" class="ws-panel flex flex-col gap-6">
+        <!-- Key Takeaways Box -->
+        <article class="rounded-xl bg-butter-yellow-soft p-6 border border-butter-yellow shadow-[0_8px_24px_-8px_rgba(55,48,7,0.06)] flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[22px] text-on-butter-yellow" aria-hidden="true">lightbulb</span>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-butter-yellow">Key Takeaways</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="copyNotesToast(this)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Copy</span>
+              </button>
+              <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Download</span>
+              </button>
+            </div>
+          </div>
+          <ul class="flex flex-col gap-2 list-disc pl-5 text-on-butter-yellow font-body text-body-md">
+            <li data-design-text-token="body-md">Cellular respiration converts glucose and oxygen into usable <span class="font-semibold">ATP</span>, water, and carbon dioxide.</li>
+            <li data-design-text-token="body-md"><span class="font-semibold">Glycolysis</span> occurs in the cytoplasm without oxygen, yielding 2 net ATP and 2 pyruvate molecules.</li>
+            <li data-design-text-token="body-md">The <span class="font-semibold">Electron Transport Chain</span> produces the vast majority (~32–34 ATP) via chemiosmosis.</li>
+          </ul>
+        </article>
+
+        <!-- Structured Notes Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container-lowest p-7 sm:p-8 shadow-[0_12px_36px_-10px_rgba(45,42,62,0.06)] border border-outline-variant flex flex-col gap-7">
+          <div class="flex flex-col gap-3">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">1. Overview of Cellular Respiration</h3>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose">
+              Cells harvest chemical energy stored in food molecules through a series of controlled redox reactions. The overall equation is:
+              <span class="px-2 py-0.5 rounded-sm bg-surface-container-low text-on-primary-container font-mono text-mono-md">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP</span>
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">2. Glycolysis (Cytoplasm)</h3>
+            <ul class="flex flex-col gap-2.5 list-disc pl-5 text-on-surface-variant font-body text-body-md max-w-prose">
+              <li data-design-text-token="body-md">Breaks one 6-carbon glucose molecule into two 3-carbon <span class="px-1.5 py-0.5 rounded-sm bg-mint-soft text-on-mint font-medium">pyruvate</span> molecules.</li>
+              <li data-design-text-token="body-md">Requires an initial investment of 2 ATP, then generates 4 ATP via <span class="px-1.5 py-0.5 rounded-sm bg-baby-blue-soft text-on-baby-blue font-medium">substrate-level phosphorylation</span> (net gain: 2 ATP + 2 NADH).</li>
+              <li data-design-text-token="body-md">Occurs in both aerobic and anaerobic organisms.</li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">3. Citric Acid Cycle &amp; Oxidative Phosphorylation</h3>
+            <ul class="flex flex-col gap-2.5 list-disc pl-5 text-on-surface-variant font-body text-body-md max-w-prose">
+              <li data-design-text-token="body-md">Inside the mitochondrial matrix, pyruvate converts to <span class="px-1.5 py-0.5 rounded-sm bg-peach-soft text-on-peach font-medium">Acetyl-CoA</span> and enters the Citric Acid (Krebs) Cycle.</li>
+              <li data-design-text-token="body-md">High-energy electron carriers (<span class="px-1.5 py-0.5 rounded-sm bg-butter-yellow-soft text-on-butter-yellow font-medium">NADH &amp; FADH₂</span>) donate electrons to the inner membrane Electron Transport Chain.</li>
+              <li data-design-text-token="body-md">Oxygen acts as the final electron acceptor, combining with protons to form water while <span class="font-semibold text-on-surface">ATP synthase</span> drives mass ATP production.</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 2: FLASHCARDS -->
+      <section role="tabpanel" id="ws-panel-flashcards" aria-labelledby="ws-tab-flashcards" tabindex="0" class="ws-panel hidden flex flex-col items-center gap-6">
+        <!-- Progress Header -->
+        <div class="w-full max-w-2xl flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span id="fc-counter" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">5 / 20</span>
+            <span id="fc-mastered" data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-mint-soft text-on-mint font-label text-label-sm tabular-nums">4 Mastered</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Click card to flip</span>
+        </div>
+
+        <!-- Big Center Flip Card -->
+        <div id="flashcard-box" role="button" tabindex="0" onclick="flipFlashcard()" class="w-full max-w-2xl min-h-[300px] rounded-xl bg-surface-container-lowest p-8 sm:p-10 shadow-[0_18px_44px_-12px_rgba(45,42,62,0.09)] border border-outline-variant flex flex-col items-center justify-center text-center gap-4 cursor-pointer hover:border-primary transition-colors duration-state-change">
+          <span id="fc-side-badge" data-design-text-token="label-sm" class="px-3.5 py-1 rounded-full bg-surface-container-low text-on-primary-container font-label text-label-sm">
+            Question
+          </span>
+          <h2 id="fc-text" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface max-w-lg text-balance">
+            What is the final electron acceptor in the Electron Transport Chain?
+          </h2>
+          <p id="fc-hint" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Tap anywhere on this card to reveal the answer
+          </p>
+        </div>
+
+        <!-- Flashcard Controls -->
+        <div class="w-full max-w-2xl flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="prevFlashcard()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Previous</span>
+            </button>
+            <button type="button" onclick="nextFlashcard()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Next</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="markCard(&#39;review&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-peach text-on-peach hover:opacity-95 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Review again</span>
+            </button>
+            <button type="button" onclick="markCard(&#39;gotit&#39;)" data-component-id="button-mint-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-mint text-on-mint shadow-[0_4px_14px_-4px_rgba(12,55,42,0.12)] hover:opacity-95 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Got it</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: QUIZ -->
+      <section role="tabpanel" id="ws-panel-quiz" aria-labelledby="ws-tab-quiz" tabindex="0" class="ws-panel hidden flex flex-col items-center gap-6">
+        <!-- Active Quiz View -->
+        <div id="quiz-active" class="w-full max-w-2xl flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span id="quiz-progress-label" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">Question 1 of 3</span>
+              <span id="quiz-score-pill" data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-surface-container-low text-on-primary-container font-label text-label-sm tabular-nums">Score: 0 / 3</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+              <div id="quiz-progress-bar" class="h-full w-1/3 rounded-full bg-primary transition-transform duration-surface-enter"></div>
+            </div>
+          </div>
+
+          <article class="rounded-xl bg-surface-container-lowest p-7 sm:p-8 shadow-[0_12px_36px_-10px_rgba(45,42,62,0.07)] border border-outline-variant flex flex-col gap-6">
+            <h2 id="quiz-question" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Where does glycolysis take place inside a eukaryotic cell?
+            </h2>
+
+            <div id="quiz-options" class="flex flex-col gap-3">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Explanation Box (Hidden until answered) -->
+            <div id="quiz-explanation" class="hidden rounded-lg bg-baby-blue-soft p-4 border border-baby-blue flex items-start gap-3">
+              <span class="material-symbols-outlined text-[20px] text-on-baby-blue shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <p id="quiz-explanation-text" data-design-text-token="body-md" class="font-body text-body-md text-on-baby-blue"></p>
+            </div>
+
+            <div class="flex justify-end">
+              <button id="quiz-next-btn" type="button" onclick="nextQuizQuestion()" class="hidden inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_6px_18px_-6px_rgba(101,83,152,0.35)]">
+                <span data-design-text-token="label-lg">Next Question</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Quiz Final Result Screen -->
+        <div id="quiz-results" class="hidden w-full max-w-xl rounded-xl bg-surface-container-lowest p-8 sm:p-10 shadow-[0_18px_44px_-12px_rgba(45,42,62,0.08)] border border-outline-variant flex flex-col items-center text-center gap-6">
+          <div class="relative w-32 h-32 flex items-center justify-center">
+            <svg class="w-32 h-32 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#E8DDFF" stroke-width="12"></circle>
+              <circle id="score-ring-arc" cx="60" cy="60" r="50" fill="none" stroke="#BFEBD7" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="62"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="score-ring-pct" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">100%</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Great job, Maya!</h2>
+            <p id="score-summary-text" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">
+              You answered 3 out of 3 questions correctly.
+            </p>
+          </div>
+
+          <button type="button" onclick="retryQuiz()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-primary text-on-primary shadow-[0_6px_20px_-6px_rgba(101,83,152,0.35)] hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Retry</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 4: CHAT -->
+      <section role="tabpanel" id="ws-panel-chat" aria-labelledby="ws-tab-chat" tabindex="0" class="ws-panel hidden flex flex-col gap-4">
+        <div class="rounded-xl bg-surface-container-lowest p-6 shadow-[0_12px_36px_-10px_rgba(45,42,62,0.06)] border border-outline-variant flex flex-col gap-6 min-h-[460px] justify-between">
+          <!-- Chat Messages -->
+          <div id="chat-messages" class="flex flex-col gap-4">
+            <!-- AI Bubble -->
+            <div class="flex items-start gap-3 max-w-xl">
+              <div class="w-8 h-8 rounded-full bg-surface-container-low text-primary-strong flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              </div>
+              <div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-4 shadow-[0_4px_12px_-4px_rgba(45,42,62,0.05)]">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                  Hi Maya! I&#39;ve read your Cellular Respiration lecture. Ask me anything about glycolysis, the Krebs cycle, or ATP yield.
+                </p>
+              </div>
+            </div>
+
+            <!-- User Bubble (Lavender) -->
+            <div class="flex items-start justify-end gap-3 self-end max-w-xl">
+              <div class="rounded-lg bg-primary text-on-primary p-4 shadow-[0_4px_14px_-4px_rgba(101,83,152,0.25)]">
+                <p data-design-text-token="body-md" class="font-body text-body-md">
+                  Why does the Electron Transport Chain need oxygen at the very end?
+                </p>
+              </div>
+            </div>
+
+            <!-- AI Bubble -->
+            <div class="flex items-start gap-3 max-w-xl">
+              <div class="w-8 h-8 rounded-full bg-surface-container-low text-primary-strong flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              </div>
+              <div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-4 shadow-[0_4px_12px_-4px_rgba(45,42,62,0.05)]">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                  Think of oxygen as the cleanup crew at the end of a relay race. It accepts the low-energy electrons and combines with H⁺ ions to form water—keeping the chain moving so ATP synthase can keep spinning!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Suggested Chips + Message Input -->
+          <div class="flex flex-col gap-3 pt-4 border-t border-outline-variant">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="sendSuggested(&#39;Compare glycolysis vs Krebs cycle&#39;)" class="px-3.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-primary-container font-label text-label-sm transition-colors duration-state-change">
+                Compare glycolysis vs Krebs cycle
+              </button>
+              <button type="button" onclick="sendSuggested(&#39;Explain NADH in simple terms&#39;)" class="px-3.5 py-1.5 rounded-full bg-mint-soft hover:bg-mint text-on-mint font-label text-label-sm transition-colors duration-state-change">
+                Explain NADH in simple terms
+              </button>
+              <button type="button" onclick="sendSuggested(&#39;Give me a quick mnemonic&#39;)" class="px-3.5 py-1.5 rounded-full bg-peach-soft hover:bg-peach text-on-peach font-label text-label-sm transition-colors duration-state-change">
+                Give me a quick mnemonic
+              </button>
+            </div>
+
+            <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-3">
+              <input id="chat-input" type="text" placeholder="Ask a question about Cellular Respiration &amp; ATP..." class="flex-1 px-4 py-3 rounded-full bg-surface text-on-surface placeholder:text-on-surface-variant border border-outline-variant focus:border-primary-strong focus:ring-2 focus:ring-primary-container focus:outline-none font-body text-body-md">
+              <button type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary shadow-[0_6px_18px_-6px_rgba(101,83,152,0.35)] hover:bg-surface-container-high transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function switchWorkspaceTab(target) {
+      const tabs = ['notes', 'flashcards', 'quiz', 'chat'];
+      tabs.forEach((t) => {
+        const btn = document.getElementById('ws-tab-' + t);
+        const panel = document.getElementById('ws-panel-' + t);
+        const isActive = t === target;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.setAttribute('tabindex', isActive ? '0' : '-1');
+        if (isActive) {
+          btn.className = 'ws-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-container-lowest text-on-surface shadow-[0_2px_8px_-2px_rgba(45,42,62,0.08)] font-label text-label-lg transition-colors duration-state-change';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'ws-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function copyNotesToast(btn) {
+      const span = btn.querySelector('span[data-design-text-token]');
+      const orig = span.textContent;
+      span.textContent = 'Copied!';
+      setTimeout(() => { span.textContent = orig; }, 1600);
+    }
+
+    // Flashcards interactive logic
+    const flashcards = [
+      { q: "What is the final electron acceptor in the Electron Transport Chain?", a: "Oxygen (O₂), which combines with protons to form water." },
+      { q: "Where does Glycolysis occur?", a: "In the cytoplasm (cytosol) — no oxygen required." },
+      { q: "How many net ATP molecules are produced by Glycolysis?", a: "2 net ATP (4 produced minus 2 invested)." },
+      { q: "Which molecule enters the Citric Acid Cycle?", a: "Acetyl-CoA (2-carbon molecule derived from pyruvate)." },
+      { q: "What enzyme synthesizes ATP using the proton gradient?", a: "ATP synthase, located in the inner mitochondrial membrane." }
+    ];
+    let fcIndex = 4; // Displays 5 / 20 initially
+    let fcFlipped = false;
+    let fcMastered = 4;
+
+    function renderFlashcard() {
+      const card = flashcards[fcIndex % flashcards.length];
+      document.getElementById('fc-counter').textContent = (fcIndex + 1) + ' / 20';
+      document.getElementById('fc-mastered').textContent = fcMastered + ' Mastered';
+      document.getElementById('fc-side-badge').textContent = fcFlipped ? 'Answer' : 'Question';
+      document.getElementById('fc-side-badge').className = fcFlipped
+        ? 'px-3.5 py-1 rounded-full bg-mint-soft text-on-mint font-label text-label-sm'
+        : 'px-3.5 py-1 rounded-full bg-surface-container-low text-on-primary-container font-label text-label-sm';
+      document.getElementById('fc-text').textContent = fcFlipped ? card.a : card.q;
+      document.getElementById('fc-hint').textContent = fcFlipped ? 'Tap to see question again' : 'Tap anywhere on this card to reveal the answer';
+    }
+    function flipFlashcard() { fcFlipped = !fcFlipped; renderFlashcard(); }
+    function nextFlashcard() { fcIndex = (fcIndex + 1) % 20; fcFlipped = false; renderFlashcard(); }
+    function prevFlashcard() { fcIndex = (fcIndex - 1 + 20) % 20; fcFlipped = false; renderFlashcard(); }
+    function markCard(status) {
+      if (status === 'gotit') fcMastered = Math.min(20, fcMastered + 1);
+      nextFlashcard();
+    }
+
+    // Quiz interactive logic
+    const quizData = [
+      {
+        q: "Where does glycolysis take place inside a eukaryotic cell?",
+        options: ["Mitochondrial matrix", "Cytoplasm", "Inner mitochondrial membrane", "Nucleus"],
+        correct: 1,
+        exp: "Glycolysis happens in the cytoplasm and does not require oxygen, making it universal across almost all living organisms."
+      },
+      {
+        q: "Which stage of cellular respiration produces the most ATP?",
+        options: ["Glycolysis", "Pyruvate oxidation", "Citric Acid Cycle", "Oxidative phosphorylation (ETC)"],
+        correct: 3,
+        exp: "Oxidative phosphorylation (Electron Transport Chain + chemiosmosis) generates roughly 32–34 ATP per glucose molecule."
+      },
+      {
+        q: "What is the primary role of NADH and FADH₂?",
+        options: ["Carry high-energy electrons to the ETC", "Break down glucose directly", "Transport oxygen into the cell", "Neutralize lactic acid"],
+        correct: 0,
+        exp: "NADH and FADH₂ act as electron shuttles, delivering high-energy electrons from glycolysis and the Krebs cycle to the ETC."
+      }
+    ];
+    let qIdx = 0;
+    let qScore = 0;
+    let qAnswered = false;
+
+    function renderQuiz() {
+      const item = quizData[qIdx];
+      qAnswered = false;
+      document.getElementById('quiz-progress-label').textContent = `Question ${qIdx + 1} of ${quizData.length}`;
+      document.getElementById('quiz-score-pill').textContent = `Score: ${qScore} / ${quizData.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((qIdx + 1) / quizData.length) * 100}%`;
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('quiz-explanation').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const optsEl = document.getElementById('quiz-options');
+      optsEl.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-5 py-4 rounded-lg bg-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change flex items-center gap-3.5';
+        btn.innerHTML = `<span class="w-7 h-7 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center font-label text-label-sm shrink-0">${letters[i]}</span><span class="font-body text-body-md text-on-surface">${opt}</span>`;
+        btn.onclick = () => selectQuizOption(i);
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function selectQuizOption(chosen) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const item = quizData[qIdx];
+      const buttons = document.getElementById('quiz-options').querySelectorAll('button');
+      if (chosen === item.correct) qScore++;
+      buttons.forEach((btn, i) => {
+        if (i === item.correct) {
+          btn.className = 'w-full text-left px-5 py-4 rounded-lg bg-mint text-on-mint border border-mint flex items-center gap-3.5 font-medium';
+        } else if (i === chosen) {
+          btn.className = 'w-full text-left px-5 py-4 rounded-lg bg-soft-red text-on-soft-red border border-soft-red flex items-center gap-3.5';
+        }
+      });
+      document.getElementById('quiz-score-pill').textContent = `Score: ${qScore} / ${quizData.length}`;
+      document.getElementById('quiz-explanation-text').textContent = item.exp;
+      document.getElementById('quiz-explanation').classList.remove('hidden');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.querySelector('span[data-design-text-token]').textContent = qIdx === quizData.length - 1 ? 'See Results' : 'Next Question';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      if (qIdx < quizData.length - 1) {
+        qIdx++;
+        renderQuiz();
+      } else {
+        document.getElementById('quiz-active').classList.add('hidden');
+        document.getElementById('quiz-results').classList.remove('hidden');
+        const pct = Math.round((qScore / quizData.length) * 100);
+        document.getElementById('score-ring-pct').textContent = pct + '%';
+        document.getElementById('score-summary-text').textContent = `You answered ${qScore} out of ${quizData.length} questions correctly.`;
+        const offset = 314 - (314 * pct) / 100;
+        document.getElementById('score-ring-arc').setAttribute('stroke-dashoffset', offset);
+      }
+    }
+
+    function retryQuiz() {
+      qIdx = 0;
+      qScore = 0;
+      document.getElementById('quiz-results').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+      renderQuiz();
+    }
+
+    // Chat interactive logic
+    function appendChat(text, isUser) {
+      const container = document.getElementById('chat-messages');
+      const wrapper = document.createElement('div');
+      if (isUser) {
+        wrapper.className = 'flex items-start justify-end gap-3 self-end max-w-xl';
+        wrapper.innerHTML = `<div class="rounded-lg bg-primary text-on-primary p-4 shadow-[0_4px_14px_-4px_rgba(101,83,152,0.25)]"><p class="font-body text-body-md">${text}</p></div>`;
+      } else {
+        wrapper.className = 'flex items-start gap-3 max-w-xl';
+        wrapper.innerHTML = `<div class="w-8 h-8 rounded-full bg-surface-container-low text-primary-strong flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span></div><div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-4 shadow-[0_4px_12px_-4px_rgba(45,42,62,0.05)]"><p class="font-body text-body-md text-on-surface">${text}</p></div>`;
+      }
+      container.appendChild(wrapper);
+    }
+    function sendSuggested(text) {
+      appendChat(text, true);
+      setTimeout(() => appendChat("Great question! Based on your lecture notes, that step connects directly to how cells capture energy efficiently without overheating.", false), 350);
+    }
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      sendSuggested(val);
+    }
+
+    renderQuiz();
+  </script>
+
+
+</body></html>

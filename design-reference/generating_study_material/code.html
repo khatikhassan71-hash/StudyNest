@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyNest — Generating Study Material</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#FBF8FF',
+        'on-surface': '#2D2A3E',
+        'on-surface-variant': '#5F5C72',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5EEFF',
+        'surface-container': '#E8DDFF',
+        'surface-container-high': '#DDD0FA',
+        'primary': '#B8A4F0',
+        'on-primary': '#2D2A3E',
+        'primary-container': '#E8DDFF',
+        'on-primary-container': '#210A51',
+        'primary-strong': '#655398',
+        'on-primary-strong': '#FFFFFF',
+        'mint': '#BFEBD7',
+        'on-mint': '#0C372A',
+        'mint-soft': '#E7F9F0',
+        'peach': '#FFD6C0',
+        'on-peach': '#432B1C',
+        'peach-soft': '#FFEDE5',
+        'baby-blue': '#BFDDFB',
+        'on-baby-blue': '#13334A',
+        'baby-blue-soft': '#E7F2FF',
+        'butter-yellow': '#FFF2B8',
+        'on-butter-yellow': '#373007',
+        'butter-yellow-soft': '#FFF9DC',
+        'soft-red': '#FFDAD8',
+        'on-soft-red': '#670211',
+        'outline': '#C9C3DD',
+        'outline-variant': '#E5DFFA',
+        'muted-text': '#7A7592',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-flip': '300ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-flip': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-flip': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-gentle-float {
+      animation: gentleFloat 2.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Header -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-gutter-lg py-4 flex items-center justify-between gap-4">
+        <a href="../dashboard/UploadDashboard.html" class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-md bg-primary flex items-center justify-center shadow-[0_4px_14px_-4px_rgba(101,83,152,0.35)]">
+            <span class="material-symbols-outlined text-[20px] text-on-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_stories</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">StudyNest</span>
+        </a>
+
+        <a href="../dashboard/UploadDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Centered Loading Card -->
+    <main class="flex-1 flex items-center justify-center p-6 sm:p-10">
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-xl rounded-xl bg-surface-container-lowest p-8 sm:p-10 shadow-[0_20px_50px_-15px_rgba(45,42,62,0.08)] border border-outline-variant flex flex-col items-center text-center gap-7">
+        <!-- Animated Pastel Icon -->
+        <div class="animate-gentle-float w-20 h-20 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-center shadow-[0_10px_24px_-8px_rgba(101,83,152,0.22)]">
+          <span class="material-symbols-outlined text-[38px] text-primary-strong" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Crafting your study set...
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Cellular Respiration &amp; ATP • YouTube Lecture (24m)
+          </p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Overall progress</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary-strong tabular-nums">68%</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-surface-container-low overflow-hidden">
+            <div class="h-full w-2/3 rounded-full bg-primary transition-transform duration-surface-enter"></div>
+          </div>
+        </div>
+
+        <!-- 4-Step Animated Progress List -->
+        <ol class="w-full flex flex-col gap-3 text-left">
+          <!-- Step 1: Done -->
+          <li class="flex items-center justify-between gap-4 p-4 rounded-lg bg-mint-soft border border-mint">
+            <div class="flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-mint text-on-mint flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-mint">Reading content</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-mint">Extracted 4,280 words from transcript</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-mint">Done</span>
+          </li>
+
+          <!-- Step 2: Done -->
+          <li class="flex items-center justify-between gap-4 p-4 rounded-lg bg-mint-soft border border-mint">
+            <div class="flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-mint text-on-mint flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-mint">Writing notes</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-mint">Structured 3 sections &amp; key takeaways</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-mint">Done</span>
+          </li>
+
+          <!-- Step 3: Active -->
+          <li class="flex items-center justify-between gap-4 p-4 rounded-lg bg-surface-container-low border border-primary">
+            <div class="flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] animate-spin" aria-hidden="true">progress_activity</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Making flashcards</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Generating 20 active-recall cards...</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-strong">In progress</span>
+          </li>
+
+          <!-- Step 4: Pending -->
+          <li class="flex items-center justify-between gap-4 p-4 rounded-lg bg-surface border border-outline-variant">
+            <div class="flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">Creating quiz</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">10 multiple-choice questions with explanations</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant shrink-0">Up next</span>
+          </li>
+        </ol>
+
+        <!-- Helpful Tip + Preview Jump -->
+        <div class="w-full pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-butter-yellow-soft text-on-butter-yellow">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lightbulb</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Tip: Quiz yourself right after reading for 2x recall</span>
+          </div>
+
+          <a href="../workspace/StudyWorkspace.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary-strong hover:underline shrink-0">
+            Open Workspace →
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>
